@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: foundrflow
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      # Free plans have an ephemeral disk: workspaces reset on redeploy. Attach a disk and set FOUNDRFLOW_DB to keep data.
